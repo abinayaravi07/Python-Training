@@ -1,4 +1,4 @@
-Write a program that reads one value of each type from the user
+A program that reads one value of each type from the user
 
 a = int(input())
 b = float(input())

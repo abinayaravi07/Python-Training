@@ -1,0 +1,27 @@
+To calculate the area of different shapes.
+
+s=int(input())
+l=int(input())
+b=int(input())
+r=int(input())
+base=int(input())
+height=int(input())
+circle=3.14*r*r
+print(f"Area of Square={s*s}")
+print(f"Area of Rectangle={l*b}")
+print(f"Area of Circle={circle:.2f}")
+print(f"Area of Triangle={0.5*base*height:g}")
+
+Input :
+2
+3
+2
+3
+6
+5
+
+Output :
+Area of Square=4
+Area of Rectangle=6
+Area of Circle=28.26
+Area of Triangle=15

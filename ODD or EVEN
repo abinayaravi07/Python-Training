@@ -1,0 +1,13 @@
+A program that reads an integer and prints whether the number is Odd or Even.
+
+num = int(input())
+if num % 2 == 0 :
+  print("Even")
+else:
+  print("Odd")
+
+Input :
+4
+
+Output :
+Even

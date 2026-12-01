@@ -1,0 +1,23 @@
+The program to execute conversion of other datatype.
+
+# ASCII to numerical
+
+n = int(input())
+print(chr(n))
+
+Input :
+97
+
+Output :
+a
+
+# Numbers to ASCII
+
+ch = input()
+print(ord(ch))
+
+Input :
+A
+
+Output :
+65

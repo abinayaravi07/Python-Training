@@ -1,0 +1,26 @@
+A program that reads the student's name and marks in five subjects. Then calculate and print.
+
+name = input()
+mark1 = int(input())
+mark2 = int(input())
+mark3 = int(input())
+mark4 = int(input())
+mark5 = int(input())
+total = mark1+mark2+mark3+mark4+mark5
+average = total/5
+print(f"Student Name: {name}")
+print(f"Total Marks: {total}")
+print(f"Average Marks: {average:.2f}")
+
+Input :
+Venkades
+45
+78
+62
+55
+80
+
+Output :
+Student Name: Venkades
+Total Marks: 320
+Average Marks: 64.00

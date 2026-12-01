@@ -1,0 +1,22 @@
+A program that reads a floating-point number and prints successively rounded values, reducing the number of decimal places by one each step.
+
+import struct
+num = float(input())
+num = struct.unpack('f', struct.pack('f', num))[0]
+print(f"{num:.5f}")
+print(f"{num:.4f}")
+print(f"{num:.3f}")
+print(f"{num:.2f}")
+print(f"{num:.1f}")
+print(f"{num:.0f}")
+
+Input :
+34.12345
+
+Output :
+34.12345
+34.1235
+34.123
+34.12
+34.1
+34

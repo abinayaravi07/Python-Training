@@ -1,0 +1,13 @@
+Get the marks obtained and total marks from the user. Calculate the percentage and print it with exactly two decimal places.
+
+mark = int(input())
+total = int(input())
+percentage = (marks / total) * 100
+print(f"{percentage:.2f} %")
+
+Input :
+96
+100
+
+Output :
+96.00 %

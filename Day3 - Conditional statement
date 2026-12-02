@@ -1,0 +1,252 @@
+'''1. Write a Python program to calculate the discount amount and the final bill based on the following conditions:
+If the purchase amount is above ₹10,000, a 20% discount is provided.
+If the purchase amount is between ₹5,000 and ₹10,000 (inclusive), a 10% discount is provided.
+If the purchase amount is between ₹2,000 and ₹4,999, a 5% discount is provided.
+If the purchase amount is below ₹2,000, no discount is provided.
+Calculate and display the discount amount and final bill.'''
+
+Code : 
+
+amt = int(input())
+if amt >10000:
+  dis = amt *0.2
+elif amt >=5000:
+  dis = amt *0.1
+elif amt >=2000:
+  dis = amt *0.05
+else:
+  dis = 0
+bill = amt -dis
+print(f"Discount Amount: {dis:.2f}")
+print(f"Final Bill: {bill:.2f}")
+
+Input :
+12000
+
+Output:
+Discount Amount: 2400.00
+Final Bill: 9600.00
+
+'''2. A college evaluates students based on their marks in five subjects. Write a Python program to calculate the total marks, average marks, and grade of a student based on the given grading system.
+Grading System:
+Average Marks Grade
+90–100 A
+80–89 B
+70–79 C
+60–69 D
+50–59 E
+Below 50 Fail.'''
+
+Code :
+
+m1 = int(input())
+m2 = int(input())
+m3 = int(input())
+m4 = int(input())
+m5 = int(input())
+tot = m1+m2+m3+m4+m5
+avg = tot/5
+if avg >=90:
+  grade ='A'
+elif avg >=80:
+  grade ='B'
+elif avg >=70:
+  grade ='C'
+elif avg >=60:
+  grade ='D'
+elif avg >=50:
+  grade ='E'
+else:
+  grade ='Fail'
+print(f"Total Marks: {tot}")
+print(f"Average Marks: {avg:.2f}")
+print(f"Grade: {grade}")
+
+Input:
+95
+92
+88
+90
+85
+
+Output:
+Total Marks: 450
+Average Marks: 90.00
+Grade: A
+
+'''3. An ATM allows customers to withdraw money based on certain conditions. Write a Python program to validate the withdrawal request and display the remaining account balance or an appropriate error message.
+The withdrawal must satisfy the following conditions:
+The withdrawal amount must be greater than zero.
+The withdrawal amount must be a multiple of 100.
+The account balance must be sufficient for the withdrawal.
+A minimum balance of Rs. 1000 must remain in the account after withdrawal.'''
+
+Code :
+
+bal = int(input())
+amt = int(input())
+remain = bal-amt
+if amt <=0:
+  print("Invalid withdrawal amount")
+elif amt%100 != 0:
+  print("Withdrawal amount must be a multiple of 100")
+elif amt>bal:
+  print("Insufficient balance")
+elif remain <1000:
+  print("Minimum balance of Rs. 1000 must be maintained")
+else:
+  print(f"Remaining Balance: {remain}")
+
+Input
+5000
+2000
+
+Output
+Remaining Balance: 3000
+
+'''4. An electricity board calculates the electricity bill based on the number of units consumed by a customer.
+The billing rates are given below:
+First 100 units: ₹2 per unit.
+101–200 units: ₹3 per unit.
+201–300 units: ₹5 per unit.
+Above 300 units: ₹7 per unit.'''
+
+Code :
+
+unit = int(input())
+if unit <=100:
+  bill = unit *2
+elif unit <=200:
+  bill = ((unit -100)*3)+(100*2)
+elif unit <=300:
+  bill = ((unit -200)*5)+(100*2)+(100*3)
+else:
+  bill = ((unit -300)*7)+(100*2)+(100*3)+(100*5)
+print(f"Electricity Bill: Rs. {bill}")
+
+Input
+250
+
+Output
+Electricity Bill: Rs. 750
+
+'''5. A company provides bonuses to employees based on their years of experience.
+The bonus percentages are given below:
+More than 10 years: 20% bonus.
+6–10 years: 15% bonus.
+3–5 years: 10% bonus.
+Less than 3 years: 5% bonus.
+Write a Python program to calculate the employee's bonus amount and final salary.'''
+
+Code :
+
+sal = int(input())
+exp = int(input())
+if exp>10:
+  b = sal*0.20
+elif exp>=6:
+  b = sal*0.15
+elif exp>=3:
+  b = sal*0.10
+else:
+  b = sal*0.05
+tot = sal+b
+print(f"Bonus: Rs. {b:.1f}")
+print(f"Final Salary: Rs. {tot:.1f}")
+
+Input
+30000
+12
+
+Output
+Bonus: Rs. 6000.0
+Final Salary: Rs. 36000.0
+
+'''6. A cinema provides ticket discounts based on the customer's age.
+The discount percentages are given below:
+Below 12 years: 50% discount.
+12–25 years: 20% discount.
+26–59 years: No discount.
+60 years and above: 30% discount.
+Write a Python program to calculate the discount amount and final ticket price based on the customer's age and ticket cost.'''
+
+Code :
+
+age = int(input())
+price = int(input())
+if age<12:
+  dis = price*0.5
+elif age<=25:
+  dis = price*0.2
+elif age<=59:
+  dis = 0
+else:
+  dis = price*0.3
+tot = price-dis
+print(f"Discount: Rs. {dis:.1f}")
+print(f"Final Ticket Price: Rs. {tot:.1f}")
+
+Input
+30
+600
+
+Output
+Discount: Rs. 0.0
+Final Ticket Price: Rs. 600.0
+
+'''7. A traffic management system receives a signal color as input and displays the appropriate instruction to the vehicles.
+The traffic signal instructions are given below:
+Red: Vehicles must stop.
+Yellow: Vehicles must get ready.
+Green: Vehicles can move.
+Any other input: Invalid signal.
+Write a Python program to display the appropriate instruction based on the given traffic signal color.'''
+
+Code :
+
+color = input()
+if color == 'Red':
+  print("Stop")
+elif color == 'Yellow':
+  print("Get Ready")
+elif color == 'Green':
+  print("Go")
+else:
+  print("Invalid signal")
+
+Input
+Red
+
+Output
+Stop
+
+'''8. A company determines an employee's attendance status based on the percentage of attendance.
+The attendance categories are given below:
+95%–100%: Excellent Attendance.
+85%–94%: Good Attendance.
+75%–84%: Eligible for Examination.
+Below 75%: Not Eligible.
+Write a Python program to calculate the attendance percentage and display the corresponding attendance status.'''
+
+Code :
+
+days = int(input())
+pre = int(input())
+attd = (pre/days)*100
+print(f"Attendance Percentage: {attd:.2f}%")
+if attd>=95:
+  print("Excellent Attendance")
+elif attd>=85:
+  print("Good Attendance")
+elif attd>=75:
+  print("Eligible for Examination")
+else:
+  print("Not Eligible")
+
+Input
+100
+96
+
+Output
+Attendance Percentage: 96.00%
+Excellent Attendance

@@ -1,0 +1,15 @@
+A customer buys two products.Get their prices as input and print the total bill,the higher price, and the lower price.
+
+a = int(input())
+b = int(input())
+tot = a+b
+print("Highest price : ",max(a,b))
+print("Lowest price : ",min(a,b))
+
+Input :
+25
+36
+
+Output :
+Greatest price : 36
+Lowest price : 25

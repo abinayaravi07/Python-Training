@@ -1,0 +1,18 @@
+Get the length and width of a room as decimal values. Calculate the area and perimeter, displaying both with two decimal places.
+
+length = float(input())
+width = float(input())
+
+area = length * width
+perimeter = 2 * (length + width)
+
+print("Area: %.2f" % area)
+print("Perimeter: %.2f" % perimeter)
+
+Input :
+9
+8
+
+Output :
+Area: 72.00
+Perimeter: 34.00

@@ -1,0 +1,143 @@
+'''1. Write a Python program to count the total number of digits in a given integer without converting the number into a string. The program should handle both positive and negative integers.'''
+
+Code :
+
+num = abs(int(input()))
+count = 0
+if num ==0:
+  print("1")
+else:
+  while num>0:
+    num = num//10
+    count += 1
+  print(count)
+
+Input :
+90876
+
+Output:
+5
+
+'''2. Given an integer N, write a Python program to calculate the sum of all even digits and the sum of all odd digits separately. Print both sums.'''
+
+Code :
+
+n = abs(int(input()))
+even = odd = 0
+while n>0:
+  digits = n%10
+  if(digits%2 == 0):
+    even = even + digits
+  else:
+    odd = odd + digits
+  n = n//10
+print(f"Sum of even digits={even}")
+print(f"Sum of odd digits={odd}")
+
+Input:
+583246
+
+Output:
+Sum of even digits=20
+Sum of odd digits=8
+
+'''3. Given an integer N, write a Python program to find the smallest digit present in the given number.'''
+
+Code :
+
+num = abs(int(input()))
+small = num%10
+num=num//10
+while num > 0:
+  digit = num%10
+  if digit < small:
+    small = digit
+  num = num//10
+print(small)
+
+Input:
+583925
+
+Output:
+2
+
+'''4. Given an integer N, write a Python program to find the second-largest distinct digit in the given number. If the number contains fewer than two distinct digits, print -1.'''
+
+Code :
+
+num = abs(int(input()))
+maxi=secmax=-1
+if num == 0:
+  print("-1")
+else:
+  while num>0:
+    dig = num%10
+    if dig>maxi:
+      secmax=maxi
+      maxi=dig
+    elif dig<maxi and dig>secmax:
+      secmax=dig
+    num = num//10
+  print(secmax)
+
+Input:
+583925
+
+Output:
+8
+
+'''5. Given an integer N, write a Python program to reverse its digits using a loop. The program should handle both positive and negative integers.'''
+
+Code :
+
+n = int(input())
+sign = 1
+if n < 0:
+  sign =-1
+n = abs(n)
+rev =0
+while n>0:
+  dig = n%10
+  rev = rev*10+dig
+  n=n//10
+print(rev*sign)
+
+Input: 12345
+Output: 54321
+
+'''6. Given an integer n, determine whether its decimal representation reads the same from left to right and right to left. Negative integers are not considered palindromes. The integer 0 is a palindrome.
+Print YES if n is a palindrome, or NO otherwise.'''
+
+Code :
+
+n = int(input())
+temp = n
+rev = 0
+while n>0:
+  dig = n%10
+  rev = rev*10+dig
+  n=n//10
+print("YES" if temp==rev else "NO")
+
+Input: 1221 
+Output: YES
+
+'''7. Given a non-negative integer, determine whether it is an Armstrong number. An Armstrong number is equal to the sum of its digits, each raised to the power of the number of digits.'''
+
+Code :
+
+n = int(input())
+temp = n
+a = temp
+count =num =0
+while n>0:
+  n = n//10
+  count +=1
+while temp>0:
+  dig = temp%10
+  num+=dig**count
+  temp = temp//10
+print("Armstrong Number" if a == num else "Not Armstrong Number")
+
+Input: 9474
+Output: Armstrong Number

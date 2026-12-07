@@ -1,0 +1,33 @@
+1. Given two integers L and R, print every Strong number in the inclusive range from L to R, in increasing order.
+What are L and R?
+L is the lower (starting) limit of the range.
+R is the upper (ending) limit of the range.
+Both limits are included. For example, if L = 1 and R = 10, check every integer from 1 through 10.
+A Strong number is a number equal to the sum of the factorials of its digits. The factorial of a digit d is the product of all positive integers from 1 through d; by definition, 0! = 1.
+For example, 145 is Strong because 1! + 4! + 5! = 1 + 24 + 120 = 145.
+
+Code :
+
+a, b = map(int, input().split())
+c = 0
+for i in range(a, b +1):
+    s = 0
+    temp = i
+    while temp > 0:
+        dig = temp % 10
+        fact = 1
+        for j in range(1, dig +1):
+            fact = fact *j
+        s += fact
+        temp = temp // 10
+    if i == s and i >0:
+        print(i, end=" ")
+        c += 1
+if c == 0:
+    print(-1)
+
+Input:
+1 500
+
+Output:
+1 2 145

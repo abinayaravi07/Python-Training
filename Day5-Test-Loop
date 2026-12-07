@@ -340,3 +340,47 @@ Steps the program follows:
 
 Code :
 
+floor = int(input("Total Floors: "))
+start = int(input("Starting Floor: "))
+passenger = int(input("Passengers: "))
+weight = input("Weights: ").split()
+total =0
+for i in weight:
+    total += int(i)
+if total >500:
+    print(f"Total Weight: {total} kg")
+    print("Lift Status: Overloaded ")
+    print("Lift Movement: Not Allowed")
+else:
+    press = int(input("Number of Presses: "))
+    command = input("Commands: ").split()
+    print(f"Total Weight: {total} kg")
+    for c in command:
+        if c == 'U':
+            if start < floor -1:
+                start += 1
+            else:
+                print("Invalid Movement: Maximum Floor Reached ")
+                continue
+        elif c == 'D':
+            if start >0:
+                start -=1
+            else:
+                print("Invalid Movement: Minimum Floor Reached")
+                continue
+    else:
+        print("Lift Status: Approved")
+    print(f"Final Floor: {start}")
+
+Input :
+Total Floors: 10 
+Starting Floor: 2 
+Passengers: 3 
+Weights: 60 70 80 
+Number of Presses: 4 
+Commands: U U D U 
+
+Output :
+Total Weight: 210 kg 
+Lift Status: Approved 
+Final Floor: 4 

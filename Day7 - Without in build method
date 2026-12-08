@@ -50,16 +50,73 @@ else:
 Input:
 racecar
 
-3. 
+Output:
+Palindrome
+
+3. Sort the string in ascending order
 
 Code :
 string = input().lower()
 li = list(string)
 for i in range(0, len(string)):
-    for j in range(0, len(string)-i+1):
+    for j in range(0, len(string)-i-1):
         if li[j] > li[j+1]:
             li[j],li[j+1] = li[j+1],li[j]
 print(li)
-Output:
-Palindrome
+
+Input :
+adsfglkjk
+
+Output :
+['a', 'd', 'f', 'g', 'j', 'k', 'k', 'l', 's']
+
+4. Toogle the case of every alphabet character keep the numbers and special characters unchanged.
+
+Code :
+string = input()
+res = ""
+val = ""
+char = ""
+for ch in string:
+    res = ord(ch)
+    if res >=65 and res <=90:
+        char = chr(res+32)
+    elif res >=97 and res <=122:
+        char = chr(res-32)
+    else:
+        char = ch
+    val = val + char
+print(val)
+
+Input :
+ABcd123
+
+Output :
+abCD123
+
+5. Verify the password that must be greater then or equal to 8 character and contains atleast 1 uppercase, 1 number, 1 special character.
+
+Code :
+
+string = input()
+alpha = num = special =0
+res = ""
+for ch in string:
+    res = ord(ch)
+    if res >=65 and res <=90:
+        alpha +=1
+    elif res >=48 and res <=97:
+        num +=1
+    else:
+        special +=1
+if len(string) >=8 and alpha >=1 and num >=1 and special >=1:
+    print("Valid password")
+else:
+    print("Invalid password")
+
+Input :
+Abcd123@
+
+Output :
+Valid password
 

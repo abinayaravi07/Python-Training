@@ -1,0 +1,65 @@
+1. Covert the lowercase string to uppercase without using buildin function
+
+Code :
+s = input()
+res = ""
+for ch in s:
+    asci = ord(ch)
+    if asci >=97 and asci <=122:
+        asci = asci-32
+        res = res+chr(asci)
+    else:
+        res = res+ch
+print(res)
+
+Input:
+heLLo WrolD
+Output:
+HELLO WORLD
+
+2. Check the string is palindrome or not
+
+Code :
+
+string = input()
+rev = ""
+for ch in string:
+  rev = ch + rev
+if string == rev:
+  print("Palindrome")
+else:
+  print("Not a Palindrome")
+
+(optimized solution - to avoid time and space complexity)
+
+string = input().lower()
+start =0
+end = len(string)-1
+ind = True
+while start <=end:
+  if string[start] != string[end]:
+    ind = False
+    break
+  start += 1
+  end -= 1
+if ind:
+  print("Palindrome")
+else:
+  print("Not a Palindrome")
+
+Input:
+racecar
+
+3. 
+
+Code :
+string = input().lower()
+li = list(string)
+for i in range(0, len(string)):
+    for j in range(0, len(string)-i+1):
+        if li[j] > li[j+1]:
+            li[j],li[j+1] = li[j+1],li[j]
+print(li)
+Output:
+Palindrome
+

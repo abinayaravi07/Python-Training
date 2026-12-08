@@ -120,3 +120,97 @@ Abcd123@
 Output :
 Valid password
 
+6. Read a sentence and count its words without using split().
+A word is a maximal sequence of non-whitespace characters. Spaces and tabs separate words; punctuation attached to a word does not count as a separate word. 
+Leading, trailing, or repeated whitespace does not affect the count. An empty or whitespace-only line contains zero words.
+
+Code :
+
+
+Input :
+Python is easy to learn
+Ouput:
+5
+
+7. Write a program that reads a paragraph and a search word, then reports whether the word occurs in the paragraph and how many times it appears.
+A match is a whole word: it must not be part of a longer sequence of letters or digits. Matching is case-insensitive, and punctuation separates words.
+
+Code :
+string = input().lower()
+text = input().lower()
+word = ""
+count =0
+for ch in string:
+    if ch >='a' and ch <='z' or ch >='0' and ch <='9':
+        word +=ch
+    else:
+        if word == text:
+            count +=1
+        word = ""
+if word == text:
+    count +=1
+if count >0:
+    print("Found: Yes")
+else:
+    print("Found: No")
+print("Occurrences:", count)
+
+Input:
+The cat sat. The CAT slept.
+cat
+
+Output:
+Found: Yes
+Occurrences: 2
+
+8. Given two strings, determine whether they are anagrams of each other. 
+Two strings are anagrams if one can be rearranged to form the other, meaning each letter occurs the same number of times in both strings.
+The strings contain only lowercase English letters.
+
+Code :
+str1 = input()
+str2 = input()
+count =0
+if len(str1) != len(str2):
+  print("NO")
+else:
+  for i in str1:
+    c1 = c2 =0
+    for j in str1:
+      if i ==j:
+        c1 +=1
+    for j in str2:
+      if i ==j:
+        c2 +=1
+    if c1 == c2:
+      count +=1
+  if count == len(str1):
+    print("YES")
+  else:
+    print("NO")
+
+Input :
+listen
+silent
+Output :
+YES
+
+9. Read a string and print each character exactly once, keeping only its first occurrence. The characters are case-sensitive.
+
+Code :
+string = input().lower()
+word = ""
+for ch in string:
+  ind = False
+  for char in word:
+    if char == ch:
+      ind = True
+      break
+  if ind == False:
+    word +=ch
+print(word)
+
+Input :
+programming
+Output :
+progamin

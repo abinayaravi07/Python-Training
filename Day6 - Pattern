@@ -1,0 +1,248 @@
+1. Print
+Input :
+7
+Output:
+* * * * * * *
+Code :
+n = int(input())
+for row in range(1,n+1):
+    print("*",end=" ")
+print()
+
+2. Print
+Input :
+7
+Output :
+* * * * * * * 
+* * * * * * * 
+* * * * * * * 
+* * * * * * * 
+* * * * * * * 
+* * * * * * * 
+* * * * * * * 
+Code :
+n = int(input())
+for row in range(1, n+1):
+    for col in range(1, n+1):
+        print("*", end=" ")
+    print()
+
+3. Print
+Input :
+7
+Output :
+* 
+* * 
+* * * 
+* * * * 
+* * * * * 
+* * * * * * 
+* * * * * * * 
+Code :
+n = int(input())
+for row in range(1, n+1):
+    for col in range(1, row+1):
+        print("*", end=" ")
+    print()
+
+4. Print
+Input :
+7
+Output :
+* * * * * * * 
+* * * * * * 
+* * * * * 
+* * * * 
+* * * 
+* * 
+* 
+Code :
+n = int(input())
+star = n
+for row in range(1, n+1):
+    for col in range(1, star+1):
+        print("*", end=" ")
+    print()
+    star -=1
+
+5. Print
+Input :
+7
+Output :
+* * * * * * * * * * * * * 
+* * * * * * * * * * * 
+* * * * * * * * * 
+* * * * * * * 
+* * * * * 
+* * * 
+* 
+Code :
+n = int(input())
+star = 2*n -1
+for row in range(1, n+1):
+    for col in range(1, star+1):
+        print("*", end=" ")
+    print()
+    star -=2
+
+6. Print 
+Input :
+7
+Output :
+      *
+     **
+    ***
+   ****
+  *****
+ ******
+*******
+Code :
+n = int(input())
+space = n-1
+for row in range(1, n+1):
+    print(space* " " + row* "*")
+    space = space -1
+
+7. Print
+Input :
+7
+Output :
+      *
+     ***
+    *****
+   *******
+  *********
+ ***********
+*************
+Code :
+n = int(input())
+star = 1
+space = n-1
+for row in range(1, n+1):
+    print(space* " " + star* "*")
+    space = space -1
+    star = star +2
+
+8. Print
+Input :
+7
+Output :
+*******
+ *****
+  ***
+   *
+Code :
+n = int(input())
+star = n
+space = 0
+for row in range(1, n+1):
+    print(space* " " + star* "*")
+    space = space +1
+    star = star -2
+
+9. Print
+Input :
+7
+Output :
+1 
+1 2 
+1 2 3 
+1 2 3 4 
+1 2 3 4 5 
+1 2 3 4 5 6 
+1 2 3 4 5 6 7 
+Code :
+n = int(input())
+for row in range(1, n+1):
+    for col in range(1, row+1):
+        print(col, end=" ")
+    print()
+
+10. Print
+Input :
+7
+Output :
+            1 
+          1 3 5 
+        1 3 5 7 9 
+      1 3 5 7 9 11 13 
+    1 3 5 7 9 11 13 15 17 
+  1 3 5 7 9 11 13 15 17 19 21 
+1 3 5 7 9 11 13 15 17 19 21 23 25 
+Code :
+n = int(input())
+space = n-1
+colsize = 1
+for row in range(1, n+1):
+    num =1
+    for col in range(1,space+1):
+        print(" ",end=" ")
+    for col in range(1,colsize+1):
+        print(num,end=" ")
+        num +=2
+    colsize +=2
+    space -=1
+    print()
+
+11. Print
+Input :
+7
+Output :
+A 
+A B 
+A B C 
+A B C D 
+A B C D E 
+A B C D E F 
+A B C D E F G 
+Code :
+n = int(input())
+for row in range(1,n+1):
+    char = 65
+    for col in range(1,row+1):
+        print(chr(char),end = " ")
+        char +=1
+    print()
+
+12. Print
+Input :
+7
+Output :
+* * * * * * * 
+*           * 
+*           * 
+*           * 
+*           * 
+*           * 
+* * * * * * * 
+Code :
+n = int(input())
+for row in range(1,n+1):
+    for col in range(1,n+1):
+        if row ==1 or row ==n or col ==1 or col ==n:
+            print("*",end=" ")
+        else:
+            print(" ",end=" ")
+    print()
+
+13. Print
+Input :
+7
+Output :
+* * * * * * * 
+*           * 
+*           * 
+* * * * * * * 
+*           * 
+*           * 
+*           * 
+Code :
+n = int(input())
+mid = n //2+1
+for row in range(1, n+1):
+    for col in range(1, n+1):
+        if row == 1 or col == n or col == 1 or row == mid:
+            print("*",end=" ")
+        else:
+            print(" ",end=" ")
+    print()

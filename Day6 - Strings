@@ -1,0 +1,293 @@
+1. Create and display three strings: one enclosed in single quotes, one in double quotes, and one in triple quotes. The triple-quoted string should contain two lines. 
+
+Code:
+
+print('Welcome to Python')
+print("Python Programming")
+print('''Python is easy to learn.\nIt is a beginner-friendly language.''')
+
+Output :
+Welcome to Python
+Python Programming
+Python is easy to learn.
+It is a beginner-friendly language.
+
+2. Given a string, find its length without using the len() function. Count every character, including spaces and symbols. You may use a loop and a counter.
+A minus sign is just another character.
+
+Code :
+
+s = input()
+count =0
+for ch in s:
+  count +=1
+print(count)
+
+Input :
+hello
+
+Output :
+5
+
+3. Given a non-empty string, print its first, middle, and last characters in that order. Use indexing to access the characters.
+For the middle character, use index length // 2. This selects the right-middle character when the string has an even number of characters.
+
+Code :
+
+s = input()
+mid = len(s)//2
+print(s[0],end=" ")
+print(s[mid],end=" ")
+print(s[-1])
+
+Input :
+hello
+
+Output :
+h l o
+
+4. Given a string, produce the same string with its characters in the opposite order.
+
+Code :
+s = input()
+print(s[::-1])
+
+Input :
+hello
+Output:
+olleh
+
+5. Given a string, print its characters in reverse order. For example, hello becomes olleh.
+Important: Do not use slicing or any built-in reverse function. You can solve the problem by visiting the characters from the last position to the first and adding each character to the result.
+
+Code :
+
+s = input()
+rev = ""
+for ch in s:
+  rev = ch+rev
+print(rev)
+
+Input ;
+hello
+Output:
+olleh
+
+6. Given a string and a non-zero step value, print the characters selected by moving through the string in steps of that size.
+For a positive step, begin at the first character and move toward the end. For a negative step, begin at the last character and move toward the beginning.
+If the step is greater than the string length, only the starting character is selected.
+
+Code :
+
+t =int(input())
+for i in range(1,t+1):
+  s, k = input().split()
+  k = int(k)
+  print(s[::k])
+
+Input :
+2
+abcdefgh 2
+planet -2
+
+Output :
+aceg
+tnl
+
+7. Given a line of text, count how many English vowels and consonants it contains. Treat uppercase and lowercase letters the same. The vowels are a, e, i, o, u; every other English letter is a consonant. 
+Ignore spaces, digits, and punctuation.
+
+Code :
+
+s =input()
+s = s.lower()
+countvowel =0
+countcon =0
+for ch in s:
+  if ch =='a' or ch == 'e' or ch == 'i' or ch == 'o' or ch == 'u':
+    countvowel +=1
+  elif ord(ch)>=97 and ord(ch)<=122:
+    countcon +=1
+print(countvowel ,countcon)
+
+Input :
+Hello World!
+
+Output :
+3 7
+
+8. Given a line of text, count its uppercase letters, lowercase letters, digits, and special characters.
+A special character is any character that is not an English letter or a digit. Spaces count as special characters.
+
+Code :
+
+s = input()
+countupper = countlower = 0
+num =0
+special =0
+for ch in s:
+  if ch.isupper():
+    countupper +=1
+  elif ch.islower():
+    countlower +=1
+  elif ch.isdigit():
+    num +=1
+  else:
+    special +=1
+print(countupper)
+print(countlower)
+print(num)
+print(special)
+
+Input :
+Hello World! 123
+
+Output :
+2
+8
+3
+3
+
+9. Given a line containing English letters and spaces, output the string in uppercase, lowercase, and title case, in that order.
+For title case, capitalize the first letter of each space-separated word and make its remaining letters lowercase. Preserve the original spaces between words.
+
+Code :
+
+s = input()
+print(s.upper())
+print(s.lower())
+print(s.title())
+
+Input:
+Hello WORLD
+
+Output:
+HELLO WORLD
+hello world
+Hello World
+
+10. Given a string and two characters, replace every occurrence of the first character with the second character. Print the resulting string.
+
+Code :
+
+s =input()
+ch = input()
+replace = input()
+print(s.replace(ch,replace))
+if ch in s:
+  print(ch == replace)
+
+Input :
+banana
+a
+o
+
+Output :
+bonono
+
+11. Given a string and a character, determine how many times that character appears in the string. 
+Count characters by examining the string one character at a time; do not use a built-in count() function. The comparison is case-sensitive.
+
+Code :
+
+string = input()
+char = input()
+count =0
+for ch in string:
+  if ch == char:
+    count +=1
+print(count)
+
+Input :
+banana
+a
+
+Output :
+3
+
+12. Check each possible starting position in text. Compare the characters there with pattern, one by one. If all characters match at any position, print YES. If no position matches, print NO.
+
+Code :
+text = input()
+pattern = input()
+found = False
+for index in range(len(text)-len(pattern)+1):
+  if text[index:index+len(pattern)]==pattern:
+    found = True
+    break
+if found:
+  print("YES")
+else:
+  print("NO")
+
+Input:
+helloworld
+world
+
+Output :
+YES
+
+13. Given two strings, determine whether they are exactly equal. The comparison is case-sensitive: strings are equal only if they have the same length and the same character at every position.
+
+Code :
+str1 = input()
+str2 = input()
+if str1 == str2:
+  print("Equal")
+else:
+  print("Not Equal")
+
+Input:
+hello
+hello
+
+Output:
+Equal
+
+14. Print one result per test case on its own line. For ENCODE, print space-separated ASCII values. For DECODE, print the resulting string.
+
+Code :
+t = int(input())
+for i in range(1,t+1):
+  operation = input()
+  if operation == "ENCODE":
+    s = input()
+    for ch in s:
+      print(ord(ch), end=" ")
+    print()
+  elif operation == "DECODE":
+    asci = input().split()
+    for ch in asci:
+      print(chr(int(ch)), end="")
+    print()
+
+Input :
+5
+ENCODE
+Hello
+DECODE
+65 66 67
+ENCODE
+A z!
+DECODE
+32 48 126
+ENCODE
+Python
+
+Output:
+72 101 108 108 111
+ABC
+65 32 122 33
+ 0~
+80 121 116 104 111 110
+
+15. Given one line of text, remove all ordinary space characters ( ) from the beginning and end of the line. Do not remove or change spaces between words. Do not use strip() or equivalent trimming functions.
+
+Code :
+
+
+Input :
+␠␠hello world␠␠
+
+Output :
+hello world

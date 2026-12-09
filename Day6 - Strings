@@ -284,7 +284,14 @@ ABC
 15. Given one line of text, remove all ordinary space characters ( ) from the beginning and end of the line. Do not remove or change spaces between words. Do not use strip() or equivalent trimming functions.
 
 Code :
-
+s = input()
+start =0
+end = len(s) -1
+while start < len(s) and s[start] == ' ':
+    start +=1
+while end >=0 and s[end] == ' ':
+    end -=1
+print(s[start:end+1])
 
 Input :
 ␠␠hello world␠␠

@@ -125,7 +125,17 @@ A word is a maximal sequence of non-whitespace characters. Spaces and tabs separ
 Leading, trailing, or repeated whitespace does not affect the count. An empty or whitespace-only line contains zero words.
 
 Code :
-
+string = input()
+count =0
+word =False
+for ch in string:
+  if ch !=" " and ch != '\t':
+    if word == False:
+      count +=1
+      word = True
+  else:
+    word = False
+print(count)
 
 Input :
 Python is easy to learn
@@ -214,3 +224,101 @@ Input :
 programming
 Output :
 progamin
+
+10. Given a non-negative integer, display only its last four digits. Replace every preceding digit with *. If the number has four or fewer digits, display it unchanged.
+
+Code:
+n = input()
+length = len(n)-4
+if len(n) <=4:
+  print(n)
+else:
+  print('*'*length + n[-4:])
+
+Input:
+123456789
+Output :
+*****6789
+
+11. Read a person's full name and print the first character of each word in uppercase, with the initials separated by dots. Do not print a dot at the end.
+
+Code:
+n = input().split()
+up =""
+for ch in n:
+  if ch != ' ':
+    up = up + '.' + ch[0].upper()
+print(up[1:])
+
+Input :
+arun kumar raj
+Output :
+A.K.R
+
+12. Read a sentence and reverse the characters in each word while keeping the words in their original order.
+
+Code:
+string = input().split()
+for ch in string:
+  print(ch[::-1], end=" ")
+
+Input :
+Python is powerful
+Output :
+nohtyP si lufrewop
+
+13. Read a string and print the first character, scanning from left to right, that appears more than once in the string. If no character repeats, print No Repeating Character.
+Characters are case-sensitive. The input string contains no spaces.
+
+Code :
+string = input().lower()
+word = ""
+for ch in string:
+  ind = False
+  for char in word:
+    if char == ch:
+      print(ch)
+      break
+  break
+if ind ==False:
+  print("No Repeating Character")
+
+Input :
+programming
+Output :
+r
+
+14. Read a string and a character, then print the string with every occurrence of that character removed. Do not use a built-in replace() operation.
+
+Code :
+string = input().lower()
+letter = input().lower()
+res =""
+for i in string:
+  if i !=letter:
+    res = res + i
+print(res)
+
+Input :
+programming
+m
+Output :
+prograing
+
+15. Given a string, compress each consecutive group of identical characters by writing the character followed by the number of times it appears consecutively. 
+Include the count even when a character appears only once.
+
+Code :
+s = input()
+count = 1
+for i in range(len(s)):
+    if i< len(s)-1 and s[i] == s[i +1]:
+        count +=1
+    else:
+        print(s[i] + str(count), end="")
+        count =1
+
+Input:
+aaabbcccc
+Output :
+a3b2c4

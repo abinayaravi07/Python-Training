@@ -189,19 +189,21 @@ Output:
 
 Code:
 n = int(input())
-li = list(map(int,input().split()))
+li = list(map(int, input().split()))
 large = li[0]
-second = None
 for i in li:
-  if i > large:
-    second = large
-    large = i
-  elif i <large and (second is None or i >second):
-    second =i
-if second is None:
-  print("NONE")
+    if i >large:
+      large =i
+found = False
+for i in li:
+    if i <large:
+        if found == False or i >second:
+            second = i
+            found = True
+if found:
+    print(second)
 else:
-  print(second)
+    print("NONE")
 
 Input:
 6
@@ -219,6 +221,17 @@ for i in li:
   i = str(i)
   rev = i +" "+ rev
 print(rev,end =" ")
+
+another method :
+size=int(input())
+li=list(map(int,input().split()))
+start=0
+end=size-1
+while(start<end):
+  li[start],li[end]=li[end],li[start]
+  start+=1
+  end-=1
+print(*li)
 
 Input:
 5

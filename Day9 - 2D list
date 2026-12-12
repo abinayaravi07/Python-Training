@@ -197,4 +197,105 @@ Output :
 2 4 6 8
 3 5 7 10
 
-12. 
+12. A class has 4 students, each with marks in 3 subjects. Given the marks in a 4 × 3 table, calculate each student's total marks and print the 1-based row number of the student with the highest total. 
+If multiple students tie for the highest total, print the smallest row number among them.
+Code :
+li =[]
+for i in range(4):
+    row = list(map(int, input().split()))
+    li.append(row)
+maxi = sum(li[0])
+pos =1
+for i in range(1, 4):
+    tot =0
+    for j in range(3):
+        tot += li[i][j]
+    if tot >maxi:
+        maxi = tot
+        pos = i +1
+print(pos)
+Input :
+80 75 90
+90 80 70
+100 60 70
+70 80 80
+Output :
+1
+
+13. Given an integer N and an N × N matrix, determine whether the matrix is an identity matrix. An identity matrix has 1 on every diagonal position and 0 in every other position.
+Print Identity Matrix if the matrix is an identity matrix; otherwise, print Not Identity Matrix.
+Code :
+n = int(input())
+li =[]
+for i in range(n):
+    row = list(map(int, input().split()))
+    li.append(row)
+ind =True
+for i in range(n):
+    for j in range(n):
+        if i ==j:
+            if li[i][j] !=1:
+                ind =False
+        else:
+            if li[i][j] !=0:
+                ind =False
+if ind:
+    print("Identity Matrix")
+else:
+    print("Not Identity Matrix")
+Input :
+3
+1 0 0
+0 1 0
+0 0 1
+Output :
+Identity Matrix
+
+14. Read a student's name, roll number, department, and mark on separate lines. Store the values in a tuple in that order, then print each value using the format shown below.
+Code :
+n=input()
+r=int(input())
+d=input()
+m=int(input())
+stud = (n,r,d,m)
+print(f"Student Name: {stud[0]}")
+print(f"Roll Number: {stud[1]}")
+print(f"Department: {stud[2]}")
+print(f"Mark: {stud[3]}")
+Input :
+Arun
+101
+CSE
+85
+Output :
+Student Name: Arun
+Roll Number: 101
+Department: CSE
+Mark: 85
+
+15. An employee's ID, name, basic salary, and bonus are provided on separate lines.
+Store these details in a tuple, calculate the total salary by adding the basic salary and bonus, and print each detail in the specified format.
+Code :
+idd = int(input())
+name = input()
+salary = int(input())
+bonus = int(input())
+tup = (idd,name,salary,bonus)
+print(f"Employee ID: {tup[0]}")
+print(f"Employee Name: {tup[1]}")
+print(f"Basic Salary: {tup[2]}")
+print(f"Bonus: {tup[3]}")
+tot = tup[2]+tup[3]
+print(f"Total Salary: {tot}")
+Input :
+501
+Priya
+25000
+5000
+Output :
+Employee ID: 501
+Employee Name: Priya
+Basic Salary: 25000
+Bonus: 5000
+Total Salary: 30000
+

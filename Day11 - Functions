@@ -1,0 +1,310 @@
+1. Read two integers and determine whether each is prime. A prime number is an integer greater than 1 whose only positive divisors are 1 and itself. Treat numbers less than or equal to 1 as not prime. Write a function to perform the check for each number, then print yes or no for each result, in the same order as the input.
+Code :
+def prime(n):
+  count =0
+  for i in range(1,n+1):
+    if n %i ==0:
+      count +=1
+  if count ==2:
+    print("yes")
+  else:
+    print("no")
+x,y =map(int, input().split())
+prime(x)
+prime(y)
+Input :
+7 10
+Output :
+yes
+no
+
+2. Given a positive integer N, determine whether it is a Twisted Prime Number. A number is twisted prime if both the original number and the number formed by reversing its digits are prime. Treat the reversed digits as an ordinary integer, so leading zeroes are ignored.
+Print YES if N is twisted prime; otherwise, print NO
+Code :
+def prime(n):
+  count =0
+  for i in range(1,n+1):
+    if n %i ==0:
+      count +=1
+  if count ==2:
+    return True
+  else:
+    return False
+
+def reverse(n):
+  rev =0
+  while n>0:
+    dig =n%10
+    rev = rev*10 +dig
+    n =n//10
+  return rev
+n = int(input())
+if prime(n) and prime(reverse(n)):
+  print("YES")
+else :
+  print("NO")
+Input :
+13
+Output :
+YES
+
+3. Read three integers and count how many even digits appear in each one. Create a function that takes an integer and returns its even-digit count. Ignore a negative sign; count 0 as one even digit. Print the three counts in the same order as the input, separated by spaces.
+Code :
+def even(n):
+  count =0
+  n =abs(n)
+  if n==0:
+    count =1
+  while n>0:
+    dig =n %10
+    if dig %2 ==0:
+      count +=1
+    n =n//10
+  return count
+
+x,y,z =map(int,input().split())
+print(even(x),even(y),even(z))
+Input :
+123 456 789
+Output :
+0 2 1
+
+4. Given a non-negative integer, determine whether it is an Armstrong number. An Armstrong number is equal to the sum of each of its digits raised to the power of the number of digits.
+Code :
+n =int(input())
+res =n
+def count(n):
+  c =0
+  while n>0:
+    c +=1
+    n//=10
+  return c
+def amg(n):
+  c =count(n)
+  summ=0
+  while n>0:
+    digit = n%10
+    summ += digit ** c
+    n = n//10
+  return summ
+if res == amg(n):
+  print("Armstrong")
+else:
+  print("Not Armstrong")
+Input :
+153
+Output :
+Armstrong
+
+5. Given an integer N, determine whether it is both a prime number and a palindrome. A palindrome reads the same forward and backward. A prime number is greater than 1 and has exactly two positive divisors.
+Code :
+n =int(input())
+def prime(n):
+  count =0
+  for i in range(1,n+1):
+    if n %i ==0:
+      count +=1
+  return count
+def palindrome(n):
+  rev =0
+  while n>0:
+    dig = n%10
+    rev = rev*10+dig
+    n=n//10
+  return rev
+if prime(n) ==2 and palindrome(n) ==n:
+  print("YES")
+else:
+  print("NO")
+Input :
+131
+Output :
+YES
+
+6. Given a positive integer N, determine whether it is a Disarium number. Starting from the leftmost digit, raise each digit to its position (beginning at 1) and add the results. The number is Disarium if this sum equals N.
+Code :
+def count(n):
+  c =0
+  while n >0:
+    c = c+1
+    n = n//10
+  return c
+  
+def disarium(n):
+  temp = n 
+  t = 0
+  c = count(n)
+  while n >0:
+    r = n %10
+    t += r ** c
+    c = c-1
+    n = n//10
+  if temp == t:
+    return True
+  else:
+    return False
+n = int(input())
+if disarium(n):
+  print("YES")
+else:
+  print("NO")
+Input :
+89
+Output :
+YES
+
+7. Create a Python class named Student with a method get_details() to read a student's name, roll number, and department, and a method display_details() to display those details.
+Code :
+class Student:
+  def get_details(self):
+    self.name = input()
+    self.roll = input()
+    self.dept = input()
+  def display_details(self):
+    print("Name:", self.name)
+    print("Roll Number:", self.roll)
+    print("Department:", self.dept)
+s1 = Student()
+s2 = Student()
+s1.get_details()
+s2.get_details()
+print("Student 1 Details:")
+s1.display_details()
+print()
+print("Student 2 Details:")
+s2.display_details()
+Input :
+Arun
+101
+CSE
+Priya
+102
+IT
+Output :
+Student 1 Details:
+Name: Arun
+Roll Number: 101
+Department: CSE
+
+Student 2 Details:
+Name: Priya
+Roll Number: 102
+Department: IT
+
+8. Create a Python program with a class named Employee.
+Each employee should have a get_details() method to read their name, employee ID, and basic salary; a calculate_salary() method to calculate HRA, DA, and final salary; and a display_details() method to display the employee information and calculated amounts.
+Code :
+class Employee:
+  def get_details(self):
+    self.name, self.empid, self.basic = input().split()
+    self.basic = float(self.basic)
+  def calculate_salary(self):
+    self.hra = self.basic * 10 /100
+    self.da = self.basic * 5 /100
+    self.final = self.basic + self.hra + self.da
+  def display_details(self):
+    print("Name:", self.name)
+    print("Employee ID:", self.empid)
+    print("Basic Salary:", format(self.basic, 'g'))
+    print("HRA:", format(self.hra, 'g'))
+    print("DA:", format(self.da, 'g'))
+    print("Final Salary:", format(self.final, 'g'))
+e1 = Employee()
+e2 = Employee()
+e1.get_details()
+e1.calculate_salary()
+e2.get_details()
+e2.calculate_salary()
+print("Employee 1:")
+e1.display_details()
+print()
+print("Employee 2:")
+e2.display_details()
+Input :
+Arun 101 20000
+Meera 102 30000
+Output :
+Employee 1:
+Name: Arun
+Employee ID: 101
+Basic Salary: 20000
+HRA: 2000
+DA: 1000
+Final Salary: 23000
+
+Employee 2:
+Name: Meera
+Employee ID: 102
+Basic Salary: 30000
+HRA: 3000
+DA: 1500
+Final Salary: 34500
+
+9. Create a Python class named BankAccount to manage bank accounts.
+The class must provide:
+get_details() to set the account holder’s name and initial balance.
+deposit(amount) to add an amount to the balance. Deposits must be greater than zero.
+withdraw(amount) to subtract an amount only when it is greater than zero and sufficient funds are available. If funds are insufficient, display Insufficient Balance and leave the balance unchanged.
+display_balance() to display the current balance.
+Create two separate account objects and process each account’s deposit and withdrawal independently. For this problem, assume the deposit and withdrawal amounts provided in the input are greater than zero.
+Code :
+class BankAccount:
+  def get_details(self):
+    self.name, self.initial, self.dep, self.withd = input().split()
+    self.initial = int(self.initial)
+    self.dep = int(self.dep)
+    self.withd = int(self.withd)
+    self.balance = self.initial
+  def deposit(self, amount):
+    if amount > 0:
+      self.balance += amount
+  def withdraw(self, amount):
+    if amount > 0:
+      if amount <= self.balance:
+        self.balance -= amount
+        return True
+      else:
+        print("Insufficient Balance")
+        return False
+  def display_balance(self):
+    print("Current Balance:", self.balance)
+a1 = BankAccount()
+a2 = BankAccount()
+a1.get_details()
+a2.get_details()
+print("Account 1:")
+print("Account Holder:", a1.name)
+print("Initial Balance:", a1.initial)
+print("Deposit:", a1.dep)
+print("Withdrawal:", a1.withd)
+a1.deposit(a1.dep)
+a1.withdraw(a1.withd)
+a1.display_balance()
+print()
+print("Account 2:")
+print("Account Holder:", a2.name)
+print("Initial Balance:", a2.initial)
+print("Deposit:", a2.dep)
+print("Withdrawal:", a2.withd)
+a2.deposit(a2.dep)
+a2.withdraw(a2.withd)
+a2.display_balance()
+Input :
+Arun 5000 2000 1000
+Priya 10000 3000 15000
+Output :
+Account 1:
+Account Holder: Arun
+Initial Balance: 5000
+Deposit: 2000
+Withdrawal: 1000
+Current Balance: 6000
+
+Account 2:
+Account Holder: Priya
+Initial Balance: 10000
+Deposit: 3000
+Withdrawal: 15000
+Insufficient Balance
+Current Balance: 13000
+
